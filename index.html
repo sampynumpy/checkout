@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Elastic Checkout</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <div class="checkout-card">
+
+    <div class="checkout-header">
+      <div class="brand">shopflo <span>checkout</span></div>
+      <div class="cart-amount">₹<span id="cartTotal">0</span></div>
+    </div>
+
+    <div class="top-banner">
+      Get 15% off on all orders above ₹5,000
+    </div>
+
+    <!-- PROFILE -->
+    <div class="profile-section">
+      <label>Select Profile</label>
+      <select id="profileSelect" onchange="setProfile()">
+        <option value="neutral">Neutral</option>
+        <option value="sensitive">Price Sensitive</option>
+        <option value="premium">Premium</option>
+      </select>
+    </div>
+
+    <!-- ITEMS -->
+    <div class="items">
+
+  <div class="item single" onclick="addToCart('Rice Bag', 799, 'single')">
+    <div>
+      Rice Bag
+      <div class="counter">Qty: <span id="riceQty">0</span></div>
+    </div>
+    <span>₹799</span>
+  </div>
+
+  <div class="item single" onclick="addToCart('Cooking Oil', 499, 'single')">
+    <div>
+      Cooking Oil
+      <div class="counter">Qty: <span id="oilQty">0</span></div>
+    </div>
+    <span>₹499</span>
+  </div>
+
+  <div class="item bundle popular" onclick="addToCart('Family Grocery Bundle', 2199, 'bundle')">
+    Family Grocery Bundle
+    <span>₹2,199</span>
+    <div class="badge">Most Popular</div>
+  </div>
+
+</div>
+
+
+    <!-- PROGRESS -->
+    <div class="progress-container">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- COUPONS -->
+    <div class="coupon-card">
+      <div class="coupon-title">SPECIAL12</div>
+      <div>12% off above ₹12,000</div>
+      <div class="unlock-text" id="unlock12"></div>
+    </div>
+
+    <div class="coupon-card">
+      <div class="coupon-title">SPECIAL15</div>
+      <div>15% off above ₹25,000</div>
+      <div class="unlock-text" id="unlock15"></div>
+    </div>
+
+    <!-- SHARE -->
+    <button class="share-btn" onclick="shareUnlock()">
+      Share & Unlock Extra Discount
+    </button>
+
+  </div>
+
+  <!-- STICKY MESSAGE -->
+  <div class="sticky-message" id="stickyMessage"></div>
+
+</div>
+<div id="confetti-container"></div>
+<script src="script.js"></script>
+
+</body>
+</html>
